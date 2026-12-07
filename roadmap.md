@@ -1,0 +1,1 @@
+- [ ] Homepage effects with real drink images/data: dock magnification, liquid metal, scrollytelling, CRT effect, exploded view, before/after hero, dither explosion

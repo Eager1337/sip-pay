@@ -12,6 +12,7 @@ import {
   acceptOrder, markOutForDelivery, completeDelivery, postRiderLocation,
 } from "@/lib/delivery.functions";
 import { toast } from "sonner";
+import { RiderMap } from "@/components/site/RiderMap";
 import { Bike, MapPin, Package, CheckCircle2, PlayCircle } from "lucide-react";
 
 type Order = {
@@ -31,6 +32,7 @@ export default function DeliveryPortal() {
   const [available, setAvailable] = useState<Order[]>([]);
   const [mine, setMine] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
+  const [pos, setPos] = useState<{ lat: number; lng: number; accuracy?: number } | null>(null);
 
   const registerFn = useServerFn(registerRider);
   const getRiderFn = useServerFn(getMyRider);
@@ -73,6 +75,7 @@ export default function DeliveryPortal() {
     if ("geolocation" in navigator) {
       watchId = navigator.geolocation.watchPosition(
         (pos) => {
+          setPos({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy });
           active.forEach((o) => {
             void locFn({ data: { order_id: o.id, lat: pos.coords.latitude, lng: pos.coords.longitude } });
           });
@@ -172,6 +175,12 @@ export default function DeliveryPortal() {
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => supabase.auth.signOut()}>Sign out</Button>
               </div>
+
+              <RiderMap
+                position={pos}
+                sharing={mine.some((o) => o.status === "out_for_delivery")}
+                deliveries={mine.filter((o) => o.status !== "delivered" && o.status !== "cancelled")}
+              />
 
               {/* Available orders */}
               <div>
