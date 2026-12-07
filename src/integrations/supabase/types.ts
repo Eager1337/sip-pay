@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -29,6 +29,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           area?: string | null
@@ -64,15 +65,16 @@ export type Database = {
           created_at: string
           event_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           path: string | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           path?: string | null
           session_id?: string | null
         }
@@ -80,7 +82,7 @@ export type Database = {
           created_at?: string
           event_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           path?: string | null
           session_id?: string | null
         }
@@ -93,16 +95,17 @@ export type Database = {
           entity: string | null
           entity_id: string | null
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
           entity?: string | null
           entity_id?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_id?: string | null
         }
         Update: {
@@ -111,7 +114,7 @@ export type Database = {
           entity?: string | null
           entity_id?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_id?: string | null
         }
         Relationships: []
@@ -129,6 +132,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           areas?: string[]
@@ -166,6 +170,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -203,18 +208,19 @@ export type Database = {
           event_type: string
           from_status: string | null
           id: string
-          meta: Json
+          meta: NonNullable<Json>
           note: string | null
           order_id: string
           to_status: string | null
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           created_at?: string
           event_type: string
           from_status?: string | null
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           note?: string | null
           order_id: string
           to_status?: string | null
@@ -225,7 +231,7 @@ export type Database = {
           event_type?: string
           from_status?: string | null
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           note?: string | null
           order_id?: string
           to_status?: string | null
@@ -259,7 +265,7 @@ export type Database = {
           discount_leones: number
           district: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           manual_transfer_at: string | null
           manual_transfer_number: string | null
           manual_transfer_ref: string | null
@@ -285,6 +291,7 @@ export type Database = {
           total_leones: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           address: string
@@ -303,7 +310,7 @@ export type Database = {
           discount_leones?: number
           district?: string | null
           id?: string
-          items: Json
+          items: NonNullable<Json>
           manual_transfer_at?: string | null
           manual_transfer_number?: string | null
           manual_transfer_ref?: string | null
@@ -347,7 +354,7 @@ export type Database = {
           discount_leones?: number
           district?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           manual_transfer_at?: string | null
           manual_transfer_number?: string | null
           manual_transfer_ref?: string | null
@@ -391,12 +398,13 @@ export type Database = {
           event_type: string | null
           id: string
           order_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           payment_id: string | null
           provider: string
           provider_event_id: string
           signature_verified: boolean
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean
           created_at?: string
@@ -404,7 +412,7 @@ export type Database = {
           event_type?: string | null
           id?: string
           order_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           payment_id?: string | null
           provider: string
           provider_event_id: string
@@ -417,7 +425,7 @@ export type Database = {
           event_type?: string | null
           id?: string
           order_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           payment_id?: string | null
           provider?: string
           provider_event_id?: string
@@ -449,7 +457,7 @@ export type Database = {
           customer_id: string | null
           failure_reason: string | null
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           order_id: string | null
           paid_at: string | null
           payment_method: string
@@ -459,6 +467,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_leones: number
           checkout_reference?: string | null
@@ -467,7 +476,7 @@ export type Database = {
           customer_id?: string | null
           failure_reason?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           order_id?: string | null
           paid_at?: string | null
           payment_method: string
@@ -485,7 +494,7 @@ export type Database = {
           customer_id?: string | null
           failure_reason?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           order_id?: string | null
           paid_at?: string | null
           payment_method?: string
@@ -516,6 +525,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -549,6 +559,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           body?: string | null
@@ -580,6 +591,7 @@ export type Database = {
           rider_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           lat: number
@@ -622,6 +634,7 @@ export type Database = {
           rider_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount_leones: number
           created_at?: string
@@ -677,6 +690,7 @@ export type Database = {
           vehicle: string | null
           vehicle_registration: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address?: string | null
@@ -728,6 +742,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -750,10 +765,11 @@ export type Database = {
           event_type: string | null
           id: string
           order_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           provider: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean
           created_at?: string
@@ -761,7 +777,7 @@ export type Database = {
           event_type?: string | null
           id: string
           order_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           provider?: string
           verified?: boolean
         }
@@ -772,7 +788,7 @@ export type Database = {
           event_type?: string | null
           id?: string
           order_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           provider?: string
           verified?: boolean
         }
@@ -798,6 +814,7 @@ export type Database = {
           phone: string
           region: string | null
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           created_at?: string
@@ -829,6 +846,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drink_slug: string
